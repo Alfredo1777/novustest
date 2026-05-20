@@ -1,0 +1,296 @@
+.eir3d {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+.eir3d .lienzo {
+  margin: auto;
+  perspective: 900px;
+  padding: 6px 0;
+}
+
+.eir3d .contenedor {
+  width: 280px;
+  height: 300px;
+  position: relative;
+  transform: rotateX(0deg) rotateY(0deg);
+  transform-style: preserve-3d;
+  transition: all 0.35s ease-out;
+}
+
+.eir3d .rotarContenedor {
+  animation: rotate 25s infinite linear;
+}
+
+.eir3d .cara {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #fecb00;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.eir3d .cara h2 {
+  display: none;
+}
+
+.eir3d .posPuerta {
+  transform: rotateX(0deg) rotateY(0deg);
+}
+.eir3d .posIzquierda {
+  transform: rotateX(0deg) rotateY(90deg);
+}
+.eir3d .posTecho {
+  transform: rotateX(-90deg) rotateY(-90deg);
+}
+.eir3d .posFrente {
+  transform: rotateX(0deg) rotateY(180deg);
+}
+.eir3d .posDerecha {
+  transform: rotateX(0deg) rotateY(-90deg);
+}
+.eir3d .posPiso {
+  transform: rotateX(90deg) rotateY(-90deg);
+}
+
+.eir3d.eir3d-20 #puerta {
+  transform: translateZ(300px);
+  background-image: url("../img/20/DOOR-P.png");
+  background-size: 280px 300px;
+}
+
+.eir3d.eir3d-40 #puerta {
+  transform: translateZ(300px);
+  background-image: url("../img/40/DOOR-P.png");
+  background-size: 280px 300px;
+}
+
+.eir3d.eir3d-20 #derecha {
+  width: 600px;
+  transform: translateX(-20px) rotateY(90deg);
+  background-image: url("../img/20/RIGHT20-P.png");
+  background-size: 600px 300px;
+  text-align: center;
+}
+
+.eir3d.eir3d-40 #derecha {
+  width: 600px;
+  transform: translateX(-20px) rotateY(90deg);
+  background-image: url("../img/40/RIGHT40-P.png");
+  background-size: 600px 300px;
+  text-align: center;
+}
+
+.eir3d.eir3d-20 #techo {
+  width: 600px;
+  height: 280px;
+  background-image: url("../img/20/ROOF20-P.png");
+  background-size: 600px 280px;
+  text-align: center;
+  transform: rotateY(90deg) rotateX(90deg) translateY(-160px) translateZ(140px);
+}
+
+.eir3d.eir3d-40 #techo {
+  width: 600px;
+  height: 280px;
+  background-image: url("../img/40/ROOF40-P.png");
+  background-size: 600px 280px;
+  text-align: center;
+  transform: rotateY(90deg) rotateX(90deg) translateY(-160px) translateZ(140px);
+}
+
+.eir3d.eir3d-20 #atras {
+  background-image: url("../img/20/FRONT-P.png");
+  background-size: 280px 300px;
+  transform: translateX(0px) rotateY(180deg) translateZ(300px);
+}
+
+.eir3d.eir3d-40 #atras {
+  background-image: url("../img/40/FRONT-P.png");
+  background-size: 280px 300px;
+  transform: translateX(0px) rotateY(180deg) translateZ(300px);
+}
+
+.eir3d.eir3d-20 #izquierda {
+  width: 600px;
+  background-image: url("../img/20/LEFT20-P.png");
+  transform: translateX(-300px) rotateY(-90deg);
+  background-size: 600px 300px;
+}
+
+.eir3d.eir3d-40 #izquierda {
+  width: 600px;
+  background-image: url("../img/40/LEFT40-P.png");
+  transform: translateX(-300px) rotateY(-90deg);
+  background-size: 600px 300px;
+}
+
+.eir3d.eir3d-20 #pisoExterno {
+  width: 600px;
+  height: 280px;
+  background-image: url("../img/20/UNDRC20-P.png");
+  transform: rotateY(-90deg) rotateX(270deg) rotateZ(180deg) translateY(160px)
+    translateX(0px) translateZ(160px);
+  background-size: 600px 280px;
+}
+
+.eir3d.eir3d-40 #pisoExterno {
+  width: 600px;
+  height: 280px;
+  background-image: url("../img/40/UNDRC40-P.png");
+  transform: rotateY(-90deg) rotateX(270deg) rotateZ(180deg) translateY(160px)
+    translateX(0px) translateZ(160px);
+  background-size: 600px 280px;
+}
+
+.eir3d.eir3d-20 #pisoInterno {
+  width: 600px;
+  height: 280px;
+  background-image: url("../img/20/ROOF20-P.png");
+  background-size: 600px 280px;
+  transform: rotateY(-90deg) rotateX(90deg) rotateZ(-180deg) translateY(-160px)
+    translateZ(-160px);
+  display: none;
+}
+
+.eir3d.eir3d-40 #pisoInterno {
+  width: 600px;
+  height: 280px;
+  background-image: url("../img/40/ROOF40-P.png");
+  background-size: 600px 280px;
+  transform: rotateY(-90deg) rotateX(90deg) rotateZ(-180deg) translateY(-160px)
+    translateZ(-160px);
+  display: none;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg);
+  }
+}
+
+.eir3d .filas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.eir3d .posiciones {
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  width: 50px;
+  text-align: center;
+  border-radius: 5px;
+  border: solid 2px #fff;
+  color: #000;
+  font-weight: bold;
+  margin: 0px 3px 0px 3px;
+  padding: 5px;
+  font-family: Tahoma;
+  cursor: pointer;
+  user-select: none;
+}
+
+.eir3d .posiciones:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: #adb5bd;
+}
+
+.eir3d .posiciones.has-dano {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.25);
+}
+
+.eir3d .h {
+  top: 0px;
+}
+
+.eir3d .t {
+  top: 95px;
+}
+
+.eir3d .b {
+  top: 175px;
+}
+
+.eir3d .g {
+  top: 268px;
+}
+
+.eir3d .l {
+  top: 58px;
+}
+
+.eir3d .r {
+  top: 188px;
+}
+
+.eir3d .l .posiciones,
+.eir3d .r .posiciones,
+.eir3d #derecha .h .posiciones,
+.eir3d #derecha .t .posiciones,
+.eir3d #derecha .b .posiciones,
+.eir3d #derecha .g .posiciones,
+.eir3d #izquierda .h .posiciones,
+.eir3d #izquierda .t .posiciones,
+.eir3d #izquierda .b .posiciones,
+.eir3d #izquierda .g .posiciones {
+  padding: 5px 0px 5px 0px;
+  margin: 0px 0px 0px 5px;
+}
+
+/* 1. Eliminar el overflow que rompe la detección del ratón */
+.eir3d,
+.eir3d .cara,
+.eir3d .lienzo,
+.eir3d .contenedor {
+    overflow: visible !important;
+}
+
+.eir3d .cara {
+    visibility: hidden !important;
+    transition: visibility 0s linear 0.4s !important; 
+}
+
+.eir3d .contenedor.posPuerta #puerta,
+.eir3d .contenedor.posIzquierda #izquierda,
+.eir3d .contenedor.posDerecha #derecha,
+.eir3d .contenedor.posFrente #atras,
+.eir3d .contenedor.posTecho #techo,
+.eir3d .contenedor.posTecho #pisoInterno,
+.eir3d .contenedor.posPiso #pisoExterno {
+    visibility: visible !important;
+    transition: visibility 0s !important; 
+}
+/* =======================================================
+   ADAPTACIÓN DE BOTONES PARA CONTENEDOR DE 20 PIES
+   ======================================================= */
+
+.eir3d.eir3d-20 .filas .posiciones:nth-child(n+6) {
+    display: none !important;
+}
+.eir3d.eir3d-20 #derecha .filas,
+.eir3d.eir3d-20 #izquierda .filas,
+.eir3d.eir3d-20 #techo .filas,
+.eir3d.eir3d-20 #pisoExterno .filas,
+.eir3d.eir3d-20 #pisoInterno .filas {
+    justify-content: space-around !important;
+    padding: 0 10px !important; 
+}
+
+.eir3d.eir3d-20 #derecha .posiciones,
+.eir3d.eir3d-20 #izquierda .posiciones,
+.eir3d.eir3d-20 #techo .posiciones,
+.eir3d.eir3d-20 #pisoExterno .posiciones,
+.eir3d.eir3d-20 #pisoInterno .posiciones {
+    margin: 0 !important;
+}
